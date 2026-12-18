@@ -26,19 +26,26 @@
     Re-check on every Automate or CMS bump with build/check-vulnerable.sh; delete a pin once upstream has caught up
     (a stale pin below what upstream needs fails restore with NU1109, so it cannot hide).
       MessagePack 3.1.11                         GHSA-qhrr-8q5h-9q3h (moderate), fixed in 3.1.9; 3.1.11 is what Umbraco.Cms.Tests.Integration 18.3.0 needs
-                                                 (19: 3.1.12, what Umbraco.Cms.Tests.Integration 19.0.0-rc1 needs)
+                                                 (19: 3.1.12, what Umbraco.Cms.Tests.Integration 19.0.0 needs)
       OpenTelemetry.Api 1.15.3                   GHSA-g94r-2vxg-569j (moderate), fixed in 1.15.3
+      Microsoft.Bcl.Cryptography, Microsoft.Extensions.Identity.Core   .NET advisories of 10 Dec 2026, see the per-line pins below
       System.Security.Cryptography.Xml 10.0.13   GHSA-r955-8q5j-3h83, GHSA-7hqp-7c5m-4vq6, GHSA-c399-9853-6jmj (high), fixed in 10.0.13
-                                                 (19: 11.0.0, what Umbraco.Cms.Api.Management 19.0.0-rc1 needs)
+                                                 (19: 11.0.1, what Umbraco.Cms.Api.Management 19.0.0 needs)
     The pins differ per line, so the 17 and 18 lock files stay as they are.
   -->
   <ItemGroup Condition="'$(AutomateMajor)' != '19'">
     <PackageVersion Include="MessagePack" Version="3.1.11" />
     <PackageVersion Include="System.Security.Cryptography.Xml" Version="10.0.13" />
+    <!-- .NET servicing advisories of 10 Dec 2026 (GHSA-jhxf-6qff-p2jg, GHSA-fq9x-gv3c-8fxr, GHSA-47j5-f64q-w7xc): fixed in 10.0.16. -->
+    <PackageVersion Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.Extensions.Identity.Core" Version="10.0.16" />
   </ItemGroup>
   <ItemGroup Condition="'$(AutomateMajor)' == '19'">
     <PackageVersion Include="MessagePack" Version="3.1.12" />
-    <PackageVersion Include="System.Security.Cryptography.Xml" Version="11.0.0" />
+    <PackageVersion Include="System.Security.Cryptography.Xml" Version="11.0.1" />
+    <!-- The same advisories, fixed in 11.0.1. -->
+    <PackageVersion Include="Microsoft.Bcl.Cryptography" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.Extensions.Identity.Core" Version="11.0.1" />
   </ItemGroup>
   <ItemGroup>
     <PackageVersion Include="OpenTelemetry.Api" Version="1.15.3" />
@@ -50,7 +57,9 @@
 
   <!-- Test stack (template versions). -->
   <ItemGroup>
-    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.11.0" />
+    <!-- Umbraco.Cms.Tests.Integration 19.0.0 needs Test.Sdk 18.11.1 or later (NU1605). -->
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.11.0" Condition="'$(AutomateMajor)' != '19'" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.11.1" Condition="'$(AutomateMajor)' == '19'" />
     <PackageVersion Include="Microsoft.Extensions.Diagnostics.Testing" Version="10.11.0" />
     <PackageVersion Include="Microsoft.Extensions.TimeProvider.Testing" Version="10.11.0" />
     <PackageVersion Include="NSubstitute" Version="6.2.0" />

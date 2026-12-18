@@ -2,12 +2,12 @@
   <!--
     One codebase, three Umbraco Automate lines. -p:AutomateMajor=17|18|19 picks the dependency set, the closed version
     ranges, the package version and the AUTOMATE_17 / AUTOMATE_18 / AUTOMATE_19 constant. 17 and 18 ship from one
-    v18.* tag; 19 is the release candidate line and ships from v19.* tags only (eng/lines.txt lists every line).
+    v18.* tag; 19 ships from v19.* tags only (eng/lines.txt lists every line).
 
     Lock files describe the floor and are committed per line (packages.<line>.lock.json). The latest CI leg passes
     AutomateFloat=true, which floats Automate and the CMS to <line>.* and never writes a committed lock file.
     Floors never go below 17.8.2 / 18.3.2: they sit above the 27 Oct and 17 Nov 2026 advisories (GHSA-348f-9mg8-rhv4 affects <= 17.8.1 and <= 18.3.1). Lowering one needs a security review.
-    The 19 floor is the release candidate 19.0.0-rc1 until 19.0.0 ships.
+    The 19 floor is 19.0.0.
   -->
   <PropertyGroup>
     <AutomateMajor Condition="'$(AutomateMajor)' == ''">18</AutomateMajor>
@@ -30,10 +30,10 @@
     <UmbracoCmsRange>[17.8.2, 18.0.0)</UmbracoCmsRange>
   </PropertyGroup>
   <PropertyGroup Condition="'$(AutomateMajor)' == '19'">
-    <AutomateVersion>19.0.0-rc1</AutomateVersion>
-    <AutomateRange>[19.0.0-rc1, 20.0.0)</AutomateRange>
-    <UmbracoCmsVersion>19.0.0-rc1</UmbracoCmsVersion>
-    <UmbracoCmsRange>[19.0.0-rc1, 20.0.0)</UmbracoCmsRange>
+    <AutomateVersion>19.0.0</AutomateVersion>
+    <AutomateRange>[19.0.0, 20.0.0)</AutomateRange>
+    <UmbracoCmsVersion>19.0.0</UmbracoCmsVersion>
+    <UmbracoCmsRange>[19.0.0, 20.0.0)</UmbracoCmsRange>
   </PropertyGroup>
 
   <!-- Fails fast: an unknown line would otherwise restore with empty version ranges. -->
@@ -53,13 +53,6 @@
     <UmbracoCmsVersionSpec>$(AutomateMajor).*</UmbracoCmsVersionSpec>
     <UmbracoTestVersion>$(AutomateMajor).*</UmbracoTestVersion>
     <UmbracoDemoVersion>$(AutomateMajor).*</UmbracoDemoVersion>
-  </PropertyGroup>
-  <!-- A prerelease only exists on 19, and 19.* does not match 19.0.0-rc1 (NU1102). Remove at 19.0.0 stable. -->
-  <PropertyGroup Condition="'$(AutomateFloat)' == 'true' and '$(AutomateMajor)' == '19'">
-    <AutomateVersionSpec>$(AutomateMajor).*-*</AutomateVersionSpec>
-    <UmbracoCmsVersionSpec>$(AutomateMajor).*-*</UmbracoCmsVersionSpec>
-    <UmbracoTestVersion>$(AutomateMajor).*-*</UmbracoTestVersion>
-    <UmbracoDemoVersion>$(AutomateMajor).*-*</UmbracoDemoVersion>
   </PropertyGroup>
 
   <!-- Version: <line>.<minor>.<patch>; pre-releases pass -p:VersionSuffix=beta.1 -->

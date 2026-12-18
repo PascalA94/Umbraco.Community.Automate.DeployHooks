@@ -2,6 +2,15 @@
 
 Versions follow `<Umbraco major>.<minor>.<patch>`. A `v19.*` tag ships line 19 only; a `v18.*` tag ships 18 and 17 together. Before tagging `vX.Y.Z`, rename "Unreleased" to `## X.Y.Z` (the publish workflow looks for that exact heading line).
 
+## 19.0.0
+
+First stable release of line 19, built and tested against Umbraco 19.0.0 and Umbraco Automate 19.0.0. Line 19 only; 17 and 18 are unchanged.
+
+- Floors are Umbraco 19.0.0 and Automate 19.0.0 (`Umbraco.Cms.Core [19.0.0, 20.0.0)`, `Umbraco.Automate.Core [19.0.0, 20.0.0)`, .NET 11).
+- The Marketplace listing now includes line 19, and the "not yet verified" label is gone.
+- The Playwright e2e run on 19 is now required in Release checks.
+- The credential helper contract scan passes on Automate 19.0.0 with the same pinned consumers.
+
 ## 19.0.0-rc.1
 
 Built against Umbraco 19.0.0-rc1, not yet verified on 19 stable. Release candidate: line 19 only, no Marketplace listing.

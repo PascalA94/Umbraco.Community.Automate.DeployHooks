@@ -108,8 +108,6 @@ jobs:
   e2e:
     needs: lines
     runs-on: ubuntu-latest
-    # On 19 the e2e result is advisory (SQL Server integration is the required gate); the summary step below records a failure.
-    continue-on-error: ${{ matrix.line == '19' }}
     strategy:
       fail-fast: false
       matrix:
@@ -224,11 +222,3 @@ jobs:
             tests/e2e/playwright-report
             tests/e2e/test-results
             demo.log
-
-      - name: Record a 19 e2e failure
-        if: failure() && matrix.line == '19'
-        # A green run can hide a 19 e2e failure because of continue-on-error. Copy this line into the GitHub release notes.
-        run: |
-          failed=""
-          for d in tests/e2e/test-results/*/; do [ -d "$d" ] && failed="$failed$(basename "$d") "; done
-          echo "19 e2e FAILED (${{ matrix.leg }} leg): ${failed:-see the e2e-19-${{ matrix.leg }} artifact}" >> "$GITHUB_STEP_SUMMARY"
