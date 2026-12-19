@@ -4,7 +4,7 @@
 
 | Package version | Umbraco | Supported |
 |---|---|---|
-| 19.x (release candidate) | 19 (19.0.0-rc1 or later) | Yes |
+| 19.x | 19 (19.0.0 or later) | Yes |
 | 18.x | 18 (18.3.2 or later) | Yes |
 | 17.x | 17 (17.8.2 or later) | Yes |
 

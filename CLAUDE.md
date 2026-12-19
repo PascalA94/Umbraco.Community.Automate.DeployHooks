@@ -41,5 +41,5 @@ bash build/check-vulnerable.sh --line 17   # restores that line (locked) and aud
 
 ## Keep
 
-- Floors never below 17.8.2 / 18.3.2; the 19 line floor is 19.0.0-rc1 until 19.0.0 ships. The repo is public: no reviews, plans of record or local paths in it.
+- Floors never below 17.8.2 / 18.3.2; the 19 line floor is 19.0.0. The repo is public: no reviews, plans of record or local paths in it.
 - `docs/` holds only `design.md`, `plan.md`, `spikes.md`. Fake test secrets carry `// gitleaks:allow` from their first commit.
